@@ -1,0 +1,6 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#0f2a4a;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{position:relative;overflow:hidden;background:linear-gradient(180deg,#f4fbff 0%,#dff1fd 45%,#b9e0fa 100%)}
+.mt{position:absolute;left:0;right:0;bottom:0;width:100%;display:block}
+.ph{color:#d7263d}
