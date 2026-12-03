@@ -6,7 +6,6 @@
 <style>
 @page{size:900mm 600mm;margin:0}
 .sheet{width:900mm;height:600mm}
-.mt{height:230mm}
 .top{position:absolute;top:44mm;left:0;right:0;text-align:center}
 .kicker{display:inline-block;font-size:21mm;font-weight:700;letter-spacing:.02em;color:#fff;background:#1273c4;padding:5mm 16mm 5.5mm;border-radius:20mm}
 h1{margin-top:15mm;font-size:104mm;font-weight:900;letter-spacing:-.02em;line-height:1;color:#0b2f5c}
@@ -20,17 +19,29 @@ h1{margin-top:15mm;font-size:104mm;font-weight:900;letter-spacing:-.02em;line-he
 .row{display:flex;align-items:center;gap:9mm;font-size:30mm;font-weight:800;letter-spacing:-.01em}
 .tag{font-size:17mm;font-weight:700;color:#0b2f5c;background:#ffd95a;border-radius:4mm;padding:2.5mm 7mm 3mm}
 .date{font-size:24mm;font-weight:600;text-align:right;opacity:.95}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,28,60,.86) 0%,rgba(7,28,60,.62) 40%,rgba(7,28,60,.38) 66%,rgba(7,28,60,.92) 100%)}
+h1{color:#fff;text-shadow:0 .4mm 2mm rgba(0,0,0,.35)}
+h1 em{color:#8fd0ff}
+.sub,.sub b{color:#fff}
+.sub{color:#cfe9ff}
+.amount{border-color:#fff;box-shadow:0 2mm 8mm rgba(0,0,0,.35)}
+.sheet{background:#071c3c}
+.bg{inset:auto 0 0 0;height:420mm;object-fit:cover}
+.ov{background:linear-gradient(180deg,#071c3c 0%,#071c3c 31%,rgba(7,28,60,.72) 44%,rgba(7,28,60,.12) 58%,rgba(7,28,60,.1) 80%,rgba(7,28,60,.9) 93%,#071c3c 100%)}
+.top{top:26mm}
+.kicker{font-size:18mm;padding:4mm 14mm 4.5mm}
+h1{margin-top:10mm;font-size:82mm}
+.sub{margin-top:10mm;font-size:22mm}
+.amount{top:196mm;height:80mm;left:150mm;right:150mm}
+.amount .l{font-size:28mm}.amount .v{font-size:54mm}
+.foot{padding:0 44mm 16mm}
+.org{gap:5mm}.row{font-size:25mm}.tag{font-size:14mm}.date{font-size:21mm}
 </style></head>
 <body>
 <div class="sheet">
-  <svg class="mt" viewBox="0 0 900 230" preserveAspectRatio="none" aria-hidden="true">
-    <polygon fill="#9fd0f2" points="0,120 70,78 130,104 215,40 290,96 360,62 450,112 540,30 620,92 700,56 790,100 850,70 900,92 900,230 0,230"/>
-    <polygon fill="#fff" points="215,40 240,58.6 226,56 214,64 202,55 190,57.6"/>
-    <polygon fill="#fff" points="540,30 566,48 552,45 540,54 527,44 514,47.5"/>
-    <polygon fill="#fff" points="700,56 718,68.6 708,66 699,72 691,65 682,68"/>
-    <polygon fill="#4f9fdc" points="0,120 90,92 170,112 270,80 350,110 440,92 530,128 640,90 730,122 820,98 900,118 900,230 0,230"/>
-    <polygon fill="#0b2f5c" points="0,126 110,110 230,122 340,106 470,134 600,116 720,140 830,124 900,136 900,230 0,230"/>
-  </svg>
+  <img class="bg" src="bg.jpg" alt="">
+  <div class="ov"></div>
   <div class="top">
     <div class="kicker">네팔 어린이 학교 한국어 교육 지원</div>
     <h1>기부금 전달식</h1>
