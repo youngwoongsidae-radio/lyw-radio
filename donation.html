@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마음을나누는사람들 정기후원 신청 매뉴얼</title>
+<meta property="og:title" content="마음을나누는사람들 정기후원 신청 매뉴얼">
+<meta property="og:description" content="순서대로 따라 하면 끝! 정기후원 신청 방법 안내">
+<meta property="og:type" content="website">
+<style>
+:root{--g:#055a05;--gl:#e8f3e8;--r:#e5262a;--y:#ffd400;--ink:#222;--mute:#666}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:#f4f6f4;line-height:1.6;word-break:keep-all}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
+header{background:var(--g);color:#fff;padding:28px 20px 24px;text-align:center}
+header h1{margin:0;font-size:1.55rem;line-height:1.35}
+header p{margin:8px 0 0;opacity:.9}
+.toc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:18px 0 4px}
+.toc a{background:#fff;border:1px solid #cfdccf;border-radius:20px;padding:5px 12px;font-size:.88rem;color:var(--g);text-decoration:none;font-weight:700}
+section{background:#fff;border-radius:14px;margin-top:18px;padding:20px 18px 22px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.step-h{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+.step-h h2{margin:0;font-size:1.25rem}
+.step-h small{display:block;color:var(--mute);font-weight:400;font-size:.85rem}
+ol.do{padding-left:0;list-style:none;margin:14px 0 0}
+ol.do li{position:relative;padding:8px 0 8px 38px;border-bottom:1px dashed #e3e3e3}
+ol.do li:last-child{border-bottom:0}
+.b{position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--r);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.tip{background:#fff8d6;border-left:4px solid var(--y);padding:10px 12px;border-radius:6px;margin-top:14px;font-size:.93rem}
+.warn{background:#fdecec;border-left:4px solid var(--r)}
+em.hl{font-style:normal;background:linear-gradient(transparent 55%,#ffe36b 55%);font-weight:700}
+
+/* 화면 위 표시(빨간 박스 + 번호) */
+.shot{position:relative;margin:14px 0 0;border:1px solid #ddd;border-radius:10px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.mk{position:absolute;border:3px solid var(--r);border-radius:8px;box-shadow:0 0 0 3px rgba(229,38,42,.18)}
+.mk>i{position:absolute;top:-14px;left:-14px;width:28px;height:28px;border-radius:50%;background:var(--r);color:#fff;font-style:normal;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.cap{font-size:.8rem;color:var(--mute);text-align:center;margin-top:6px}
+
+/* STEP 1 예시 화면 */
+.mock{position:relative;border:1px solid #ddd;border-radius:10px;margin-top:14px;overflow:visible;background:#fff}
+.mock .bar{background:var(--g);color:#fff;font-weight:700;padding:12px 16px;border-radius:9px 9px 0 0}
+.mock .in{padding:10px 14px 16px}
+.mock .hint{color:#999;font-size:.88rem;margin:4px 0 6px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed #e5e5e5}
+.row label{flex:1;display:flex;align-items:center;gap:9px;font-size:.95rem;cursor:pointer}
+.row input[type=checkbox]{width:22px;height:22px;accent-color:var(--g);flex:none}
+.row select{flex:none;width:44%;padding:8px 6px;border:1px solid #ccc;border-radius:6px;font-size:.92rem;background:#fff}
+.sum{text-align:right;font-size:1.1rem;margin:12px 2px}
+.sum b{color:#f39c12}
+.next{display:block;width:100%;background:var(--g);color:#fff;border:0;border-radius:8px;padding:13px;font-size:1.1rem;font-weight:700}
+.on{outline:3px solid var(--r);outline-offset:3px;border-radius:6px;position:relative}
+.on>i.t{position:absolute;top:-15px;left:-15px;width:26px;height:26px;border-radius:50%;background:var(--r);color:#fff;font-style:normal;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center;z-index:2}
+
+.start{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.start img{width:130px;height:130px;border:1px solid #ddd;border-radius:8px}
+.btn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px;font-size:1.05rem}
+.flow{display:flex;gap:4px;margin-top:14px;font-size:.8rem;text-align:center}
+.flow div{flex:1;background:var(--gl);border-radius:6px;padding:7px 2px;color:var(--g);font-weight:700}
+.flow div.end{background:var(--g);color:#fff}
+.check li{padding:3px 0}
+footer{text-align:center;color:var(--mute);font-size:.82rem;margin-top:24px}
+@media print{body{background:#fff}section{box-shadow:none;border:1px solid #ccc;break-inside:avoid}.toc{display:none}}
+</style>
+</head><body>
+<header>
+  <h1>마음을나누는사람들<br>정기후원 신청 매뉴얼</h1>
+  <p>빨간 번호 순서대로 따라 하시면 됩니다</p>
+</header>
+<div class="wrap">
+
+<nav class="toc">
+  <a href="#s0">시작</a><a href="#s1">STEP 1</a><a href="#s2">STEP 2</a><a href="#s3">STEP 3</a><a href="#s4">STEP 4</a><a href="#s5">문자 확인</a>
+</nav>
+
+<!-- 0. 시작 -->
+<section id="s0">
+  <div class="step-h"><div class="num">0</div><h2>신청 페이지 열기<small>링크를 누르거나 QR코드를 찍어 주세요</small></h2></div>
+  <div class="start" style="margin-top:12px">
+    <img src="donation/qr.png" alt="정기후원 신청 페이지 QR코드">
+    <div>
+      <a class="btn" href="https://naver.me/x8k3wf6R" target="_blank" rel="noopener">정기후원 신청하러 가기 ›</a>
+      <p style="margin:8px 0 0;font-size:.9rem;color:var(--mute)">https://naver.me/x8k3wf6R</p>
+    </div>
+  </div>
+  <div class="flow"><div>① 후원 종류</div><div>② 정보 입력</div><div>③ 납입방법</div><div class="end">④ 완료</div></div>
+  <div class="tip">신청은 <b>4단계</b>로 진행됩니다. 휴대폰·PC 모두 가능하며, 중간에 <b>ARS 인증 전화</b>를 받아야 하니 휴대폰을 곁에 두세요.</div>
+</section>
+
+<!-- STEP 1 -->
+<section id="s1">
+  <div class="step-h"><div class="num">1</div><h2>후원 종류 선택<small>STEP 1</small></h2></div>
+  <ol class="do">
+    <li><span class="b">1</span>후원하고 싶은 사업의 <em class="hl">네모 칸(체크박스)</em>을 눌러 체크합니다. <br><small style="color:var(--mute)">사업 이름 글자를 눌러도 체크됩니다. 여러 개 선택도 가능합니다.</small></li>
+    <li><span class="b">2</span>오른쪽 <em class="hl">금액 칸(1천원 ▾)</em>을 눌러 매월 후원할 금액을 고릅니다.</li>
+    <li><span class="b">3</span>아래 <em class="hl">후원금액 합계</em>가 원하는 금액인지 확인합니다.</li>
+    <li><span class="b">4</span><em class="hl">[다음]</em> 버튼을 누릅니다.</li>
+  </ol>
+
+  <div class="mock" aria-label="STEP 1 예시 화면">
+    <div class="bar">STEP 1. 후원 종류 선택</div>
+    <div class="in">
+      <p class="hint">원하시는 후원 종류를 선택해주세요.</p>
+      <div class="row">
+        <label class="on"><i class="t">1</i><input type="checkbox" checked> 자립준비청년 주거시설지원사업</label>
+        <select class="on" style="outline-offset:2px"><option>10만원</option></select>
+      </div>
+      <div class="row"><label><input type="checkbox"> 동물복지사업</label><select><option>1천원</option></select></div>
+      <div class="row"><label><input type="checkbox"> 웅드림장학금</label><select><option>1천원</option></select></div>
+      <div class="row"><label><input type="checkbox"> 문화예술진흥사업</label><select><option>1천원</option></select></div>
+      <div class="row"><label><input type="checkbox"> 지정없음(일반후원)</label><select><option>1천원</option></select></div>
+      <div class="sum"><span class="on" style="padding:2px 6px"><i class="t">3</i>후원금액 합계 <b>100,000</b>원</span></div>
+      <div class="on" style="outline-offset:2px"><i class="t">4</i><button class="next" type="button">다음</button></div>
+    </div>
+    <span style="position:absolute;right:10px;top:96px;width:26px;height:26px;border-radius:50%;background:var(--r);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center;z-index:3">2</span>
+  </div>
+  <p class="cap">▲ 예시: ‘자립준비청년 주거시설지원사업’에 매월 10만원 후원하는 경우 (실제 화면을 단순하게 다시 그린 그림)</p>
+  <div class="tip">체크를 하지 않으면 금액을 골라도 <b>합계가 0원</b>으로 나옵니다. 체크 → 금액 순서로 해 주세요.</div>
+</section>
+
+<!-- STEP 2 -->
+<section id="s2">
+  <div class="step-h"><div class="num">2</div><h2>후원자 정보 입력<small>STEP 2</small></h2></div>
+  <ol class="do">
+    <li><span class="b">1</span>화면에 나오는 칸에 <em class="hl">후원자 이름·휴대폰 번호</em> 등 요청하는 정보를 빠짐없이 입력합니다.</li>
+    <li><span class="b">2</span>개인정보 수집·이용 등 <em class="hl">동의 항목</em>이 있으면 체크합니다.</li>
+    <li><span class="b">3</span><em class="hl">[다음]</em> 버튼을 누릅니다.</li>
+  </ol>
+  <div class="tip">휴대폰 번호는 <b>신청 완료 문자</b>와 <b>ARS 인증</b>에 쓰이니 정확히 입력해 주세요.</div>
+</section>
+
+<!-- STEP 3 -->
+<section id="s3">
+  <div class="step-h"><div class="num">3</div><h2>후원금 납입방법 선택<small>STEP 3 · 자동이체(CMS)</small></h2></div>
+  <ol class="do">
+    <li><span class="b">1</span>납부방법에서 <em class="hl">CMS(자동이체)</em>를 선택합니다.</li>
+    <li><span class="b">2</span>출금할 <em class="hl">은행·계좌번호·예금주</em> 정보를 입력합니다.</li>
+    <li><span class="b">3</span><em class="hl">ARS 인증</em>을 진행합니다. 걸려 오는 전화를 받고 안내 음성에 따라 인증해 주세요.</li>
+    <li><span class="b">4</span>인증이 끝나면 <em class="hl">[신청/완료]</em> 버튼을 누릅니다.</li>
+  </ol>
+  <div class="tip">ARS 인증이 끝나면 <b>“ARS인증이 완료되었습니다”</b> 문자가 옵니다. (아래 <a href="#s5">문자 확인</a> 참고)</div>
+  <div class="tip warn">예금주와 후원자가 다르면 예금주 본인이 ARS 인증을 해야 할 수 있습니다.</div>
+</section>
+
+<!-- STEP 4 -->
+<section id="s4">
+  <div class="step-h"><div class="num">4</div><h2>후원 완료 화면 확인<small>STEP 4</small></h2></div>
+  <ol class="do">
+    <li><span class="b">1</span>위쪽 줄에서 <em class="hl">후원금·후원자·납부방법(CMS)</em>이 맞는지 확인합니다.</li>
+    <li><span class="b">2</span><em class="hl">“○○○ 님의 후원이 완료되었습니다.”</em> 문구가 보이면 성공!</li>
+    <li><span class="b">3</span><em class="hl">“정기후원 신청이 완료되었습니다.”</em> 화면이 나오면 모든 신청이 끝난 것입니다.</li>
+  </ol>
+  <div class="shot">
+    <img src="donation/step4.jpg" alt="STEP 4 후원완료 화면">
+    <div class="mk" style="left:6.2%;top:11.6%;width:85.4%;height:11.8%"><i>1</i></div>
+    <div class="mk" style="left:26.5%;top:27.8%;width:45.5%;height:11.2%"><i>2</i></div>
+    <div class="mk" style="left:28.5%;top:64.5%;width:39.5%;height:21%"><i>3</i></div>
+  </div>
+  <p class="cap">▲ 실제 완료 화면 (개인정보는 가렸습니다)</p>
+</section>
+
+<!-- 문자 확인 -->
+<section id="s5">
+  <div class="step-h"><div class="num">✓</div><h2>문자로 최종 확인<small>신청 후 휴대폰으로 문자 2개가 옵니다</small></h2></div>
+  <ol class="do">
+    <li><span class="b">1</span>보내는 번호: <em class="hl">051-703-9990</em> (저장되지 않은 번호라 경고가 떠도 정상 문자입니다)</li>
+    <li><span class="b">2</span>첫 번째 문자: <em class="hl">[마음을나누는사람들] ARS인증이 완료되었습니다.</em></li>
+    <li><span class="b">3</span>두 번째 문자: 후원 사업, <em class="hl">매월 납부일·금액</em>, <em class="hl">회원번호</em> 안내</li>
+  </ol>
+  <div class="shot">
+    <img src="donation/sms.jpg" alt="신청 완료 안내 문자">
+    <div class="mk" style="left:16%;top:4.4%;width:29%;height:7.6%"><i>1</i></div>
+    <div class="mk" style="left:1.4%;top:53.2%;width:58.6%;height:11%"><i>2</i></div>
+    <div class="mk" style="left:1.4%;top:64.6%;width:72.8%;height:26.4%"><i>3</i></div>
+  </div>
+  <p class="cap">▲ 실제 수신 문자 (이름·회원번호는 가렸습니다)</p>
+  <div class="tip"><b>회원번호</b>는 나중에 후원 내역 문의·기부금영수증 발급 때 필요하니 문자를 지우지 말고 보관해 주세요.<br>예) 매월 <b>5일</b> 자동이체(CMS)로 등록한 금액이 출금됩니다.</div>
+</section>
+
+<section>
+  <div class="step-h"><div class="num" style="background:#888">?</div><h2>마지막 체크리스트</h2></div>
+  <ul class="check">
+    <li>☐ STEP 1에서 사업 <b>체크</b> + <b>금액 선택</b> 했나요? (합계가 0원이 아닌지)</li>
+    <li>☐ STEP 2에서 휴대폰 번호를 정확히 입력했나요?</li>
+    <li>☐ STEP 3에서 CMS 계좌 입력 + ARS 인증을 마쳤나요?</li>
+    <li>☐ “정기후원 신청이 완료되었습니다” 화면을 봤나요?</li>
+    <li>☐ 051-703-9990에서 완료 문자 2개를 받았나요?</li>
+  </ul>
+</section>
+
+<footer>마음을나누는사람들 정기후원 신청 매뉴얼</footer>
+</div>
+</body></html>
