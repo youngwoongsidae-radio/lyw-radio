@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lim Young Woong Chart</title>
+<meta name="description" content="임영웅 음원 순위 모아보기">
+<meta property="og:title" content="Lim Young Woong Chart">
+<meta property="og:description" content="임영웅 음원 순위 모아보기">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 위에 워드마크와 탭, 아래에 차트별 순위표 카드가 격자로 놓인다. 순위 숫자가 주인공. */
+:root{
+  --bg:#f3f7fc; --surface:#ffffff; --ink:#0e1a2c; --muted:#5a6a82; --line:#d9e2ee;
+  --accent:#1583c9; --accent-soft:#e2f1fb; --up:#d23a3a; --down:#2a66d9; --new:#a86a12;
+  --display:"Bricolage Grotesque","Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a131f; --surface:#111d2d; --ink:#e7eef7; --muted:#93a4ba; --line:#22334b;
+  --accent:#62bdf2; --accent-soft:#13304a; --up:#ff8279; --down:#82adff; --new:#e2b45c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a131f; --surface:#111d2d; --ink:#e7eef7; --muted:#93a4ba; --line:#22334b;
+  --accent:#62bdf2; --accent-soft:#13304a; --up:#ff8279; --down:#82adff; --new:#e2b45c; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 48px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding:28px 0 18px}
+.mark{font-family:var(--display);font-weight:800;font-size:clamp(26px,6vw,44px);line-height:1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.mark span{color:var(--accent)}
+.sub{margin:6px 0 0;color:var(--muted);font-size:13px}
+.sample{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);color:var(--muted);border-radius:6px;font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums}
+</style>
+<header class="top">
+  <div>
+    <h1 class="mark">LIM YOUNG WOONG <span>CHART</span></h1>
+    <p class="sub">임영웅 음원 순위 모아보기</p>
+  </div>
+  <div class="sample" id="status" role="status">순위를 불러오는 중입니다.</div>
+</header>
+
+<style>
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 14px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid transparent}
+.tabs a:hover{color:var(--ink);border-color:var(--line)}
+.tabs a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+</style>
+<nav class="tabs" id="tabs" aria-label="차트 종류">
+  <a href="#home">HOME</a>
+  <a href="#realtime">실시간</a>
+  <a href="#daily">일간</a>
+  <a href="#weekly">주간</a>
+  <a href="#monthly">월간</a>
+  <a href="#global">글로벌</a>
+</nav>
+
+<style>
+h2{font-family:var(--display);font-weight:800;font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
+.lede{color:var(--muted);font-size:13px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:30px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.card h3{margin:0;font-size:15px;font-weight:700}
+.card time{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:48px 52px 1fr;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.rows li:last-child{border-bottom:0}
+.rank{font-family:var(--display);font-weight:800;font-size:24px;font-variant-numeric:tabular-nums;line-height:1}
+.chg{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chg.up{color:var(--up)} .chg.down{color:var(--down)} .chg.same{color:var(--muted)} .chg.new{color:var(--new)}
+.song{font-weight:500;overflow-wrap:anywhere}
+.none{padding:14px;color:var(--muted);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:30px}
+.tile{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px}
+.tile .p{font-size:12.5px;color:var(--muted);font-weight:700}
+.tile .r{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.tile .r small{font-size:14px;font-weight:500;margin-left:2px}
+.tile .s{font-size:13px;overflow-wrap:anywhere}
+footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+<main id="view" aria-live="polite"></main>
+<footer>순위는 각 음원 사이트의 공개 차트를 기준으로 직접 입력합니다. 등락 표시는 ▲ 상승, ▼ 하락, – 유지, NEW 진입입니다.</footer>
+
+</div>
+<script>
+// 순위는 구글 시트 「Lim Young Woong Chart 순위 입력표」에서 읽어 온다.
+// 시트 열: 탭, 차트, 기준, 순위, 등락, 곡명
+const SHEET_CSV="https://docs.google.com/spreadsheets/d/1of0HwocRrBajLENfKvj40QjO5I87gCS00OSLkLJZZ8Y/export?format=csv";
+const TABS=[
+ {id:"realtime",label:"실시간",charts:["멜론 TOP100","지니","플로","벅스"]},
+ {id:"daily",label:"일간",charts:["멜론","지니","벅스","바이브","스포티파이","써클"]},
+ {id:"weekly",label:"주간",charts:["멜론","지니","벅스","스포티파이","써클","빌보드","유튜브"]},
+ {id:"monthly",label:"월간",charts:["멜론","지니"]},
+ {id:"global",label:"글로벌",charts:["스포티파이","빌보드","써클"]}
+];
+let DATA=TABS.map(t=>({id:t.id,label:t.label,charts:t.charts.map(p=>({p,t:"",rows:[]}))}));
+
+function parseCSV(text){
+  const out=[];let row=[],cell="",q=false;
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){cell+='"';i++}else q=false}else cell+=ch}
+    else if(ch==='"')q=true;
+    else if(ch===","){row.push(cell);cell=""}
+    else if(ch==="\n"){row.push(cell);out.push(row);row=[];cell=""}
+    else if(ch!=="\r")cell+=ch}
+  if(cell!==""||row.length){row.push(cell);out.push(row)}
+  return out;
+}
+function build(rows){
+  const data=TABS.map(t=>({id:t.id,label:t.label,charts:t.charts.map(p=>({p,t:"",rows:[]}))}));
+  rows.slice(1).forEach(r=>{
+    const [tab,chart,asof,rank,chg,title]=r.map(x=>(x||"").trim());
+    const t=data.find(x=>x.label===tab);if(!t)return;
+    const c=t.charts.find(x=>x.p===chart);if(!c)return;
+    if(asof&&!c.t)c.t=asof;
+    const n=parseInt(rank,10);if(!n||!title)return;
+    let d=0;if(/^new$/i.test(chg)||chg==="진입")d="N";else if(chg){const v=parseInt(chg.replace("+",""),10);if(!isNaN(v))d=v}
+    c.rows.push([n,d,title]);
+  });
+  data.forEach(t=>t.charts.forEach(c=>c.rows.sort((a,b)=>a[0]-b[0])));
+  return data;
+}
+
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
+function chg(v){
+  if(v==="N")return el("span","chg new","NEW");
+  if(v>0)return el("span","chg up","▲ "+v);
+  if(v<0)return el("span","chg down","▼ "+(-v));
+  return el("span","chg same","–");
+}
+function card(c){
+  const a=el("article","card"),h=el("header");
+  h.append(el("h3",null,c.p),el("time",null,c.t?c.t+" 기준":""));a.append(h);
+  if(!c.rows.length){a.append(el("div","none","차트에 오른 곡이 없습니다."));return a}
+  const ul=el("ol","rows");
+  c.rows.forEach(r=>{const li=el("li");li.append(el("span","rank",r[0]),chg(r[1]),el("span","song",r[2]));ul.append(li)});
+  a.append(ul);return a;
+}
+function section(tab){
+  const f=document.createDocumentFragment();
+  f.append(el("h2",null,tab.label+" 차트"),el("p","lede",tab.charts.map(c=>c.p).join(" · ")));
+  const g=el("div","grid");tab.charts.forEach(c=>g.append(card(c)));f.append(g);return f;
+}
+function tiles(tab){
+  const f=document.createDocumentFragment();
+  f.append(el("h2",null,tab.label+" 최고 순위"),el("p","lede","차트별로 가장 높은 순위의 곡"));
+  const g=el("div","tiles");
+  tab.charts.forEach(c=>{
+    const t=el("div","tile");t.append(el("div","p",c.p));
+    if(c.rows.length){const b=c.rows[0];
+      const r=el("div","r",b[0]);r.append(el("small",null,"위"));t.append(r,el("div","s",b[2]))}
+    else t.append(el("div","r","–"),el("div","s","차트 밖"));
+    g.append(t)});
+  f.append(g);return f;
+}
+function show(){
+  const id=(location.hash||"#home").slice(1),view=document.getElementById("view");
+  const tab=DATA.find(t=>t.id===id);
+  view.replaceChildren();
+  if(tab)view.append(section(tab));
+  else{view.append(tiles(DATA[0]),tiles(DATA[1]))}
+  document.querySelectorAll("#tabs a").forEach(a=>{
+    const on=a.getAttribute("href")==="#"+(tab?id:"home");
+    if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+}
+async function load(){
+  const st=document.getElementById("status");
+  try{
+    const res=await fetch(SHEET_CSV+"&t="+Date.now(),{cache:"no-store"});
+    if(!res.ok)throw new Error(res.status);
+    const text=await res.text();
+    if(/^\s*<(!doctype|html)/i.test(text))throw new Error("not csv");
+    DATA=build(parseCSV(text));show();
+    const d=new Date(),p=n=>String(n).padStart(2,"0");
+    st.textContent="불러온 시각 "+p(d.getMonth()+1)+"."+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
+  }catch(e){st.textContent="순위를 불러오지 못했습니다. 잠시 후 다시 열어 주세요."}
+}
+addEventListener("hashchange",show);show();load();setInterval(load,5*60*1000);
+</script>
+</body>
+</html>
